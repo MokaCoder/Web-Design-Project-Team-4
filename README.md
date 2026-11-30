@@ -2,8 +2,11 @@
 
 A group web design project for an online bookshop, built with HTML, CSS, JavaScript and Bootstrap.
 
-* Books and Cart are working.
-* Home, About and Contact are still in progress.
+* Books is working
+* Cart is working.
+* Home is still in progress.
+* About is still in progress.
+* Contact is still in progress.
 
 ## Features
 
