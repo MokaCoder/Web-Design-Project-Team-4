@@ -1,72 +1,101 @@
-/* Page */
-body.booksPage {
+/* Fintan MacKay - Styles for Books and Cart webpages based on the wireframes*/
+
+/* Page colours and font */
+body {
     margin: 0;
     font-family: Arial, sans-serif;
     color: #005246;
     background-color: white;
 }
 
-.booksPage h1 {
+h1 {
     margin: 40px 0 30px;
     color: #F16D1E;
     font-size: 36px;
     text-align: center;
 }
 
-.booksPage [hidden] {
+[hidden] {
     display: none !important;
 }
 
-/* Header */
-.booksPage #header {
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #005246;
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+/* Fintan MacKay - Header and navigation styles */
+#header {
     padding: 12px 0;
     background-color: #F8B68E;
 }
 
-.booksPage .headerContent {
+.headerContent {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 20px;
 }
 
-.booksPage .logo {
+.logo {
     justify-self: start;
 }
 
-.booksPage .logoImage {
+.logoImage {
     display: block;
     width: 80px;
     height: 64px;
     object-fit: contain;
 }
 
-.booksPage .mainNav {
+.mainNav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 24px;
 }
 
-.booksPage .mainNav a {
+.mainNav a {
     padding: 10px 0;
     color: #005246;
-    font-size: 18px;
+    font-size: 20px;
+    font-weight: bold;
     text-decoration: none;
 }
 
-.booksPage .mainNav a:hover,
-.booksPage .mainNav a[aria-current="page"] {
+.mainNav a:hover {
     text-decoration: underline;
 }
 
-.booksPage .headerSearch {
+/* Shows the current page in white */
+.mainNav a[aria-current="page"] {
+    color: white;
+}
+
+/* Search in the top-right corner */
+.headerSearch {
     position: relative;
     justify-self: end;
 }
 
-/* Header search */
-.booksPage .searchToggle {
+.searchToggle {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -78,14 +107,13 @@ body.booksPage {
     color: #88563B;
     background-color: transparent;
     font-size: 26px;
-    cursor: pointer;
 }
 
-.booksPage .searchToggle[aria-expanded="true"] {
+.searchToggle[aria-expanded="true"] {
     background-color: #FFE8D2;
 }
 
-.booksPage .headerSearchBox {
+.headerSearchBox {
     position: absolute;
     top: calc(100% + 12px);
     right: 0;
@@ -99,36 +127,29 @@ body.booksPage {
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
 
-.booksPage .headerSearchBox label {
+.headerSearchBox label,
+.filterRow label,
+#promoForm label {
     display: block;
     margin-bottom: 8px;
     font-weight: bold;
 }
 
-.booksPage #searchInput {
-    width: 100%;
+#searchInput {
     min-height: 44px;
     padding: 10px 12px;
     border: 1px solid #005246;
-    border-radius: 4px;
     color: #005246;
-    background-color: white;
 }
 
-.booksPage #searchInput::placeholder {
+#searchInput::placeholder {
     color: #005246;
     opacity: 1;
 }
 
-/* Filters */
-.booksPage .filterRow label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: bold;
-}
-
-.booksPage .filterRow select,
-.booksPage .filterRow button {
+/* Books page filters */
+.filterRow select,
+.filterRow button {
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
@@ -138,7 +159,7 @@ body.booksPage {
     background-color: lightgrey;
 }
 
-.booksPage .bookToolbar {
+.bookToolbar {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
@@ -146,13 +167,13 @@ body.booksPage {
     margin: 30px 0 10px;
 }
 
-.booksPage #bookCount {
+#bookCount {
     grid-column: 2;
     margin: 0;
     text-align: center;
 }
 
-.booksPage #favouriteFilter {
+#favouriteFilter {
     justify-self: end;
     min-height: 44px;
     padding: 10px 12px;
@@ -162,31 +183,28 @@ body.booksPage {
     background-color: white;
 }
 
-.booksPage #favouriteFilter[aria-pressed="true"] {
-    color: white;
-    background-color: #005246;
-}
-
-.booksPage #shopMessage {
+#shopMessage,
+#cartMessage {
     min-height: 24px;
     text-align: center;
 }
 
-.booksPage #noBooks {
-    padding: 30px 0;
+#noBooks,
+#noCartMatches {
+    padding: 20px 0;
     text-align: center;
 }
 
-/* Books */
-.booksPage #bookList {
+/* Book cards */
+#bookList {
     margin-bottom: 40px;
 }
 
-.booksPage .bookCard {
+.bookCard {
     display: flex;
 }
 
-.booksPage .book {
+.book {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -194,32 +212,30 @@ body.booksPage {
     padding: 18px;
     border: 1px solid lightgrey;
     border-radius: 6px;
-    background-color: white;
 }
 
-/* Keeps all book images the same size */
-.booksPage .bookImage {
+.bookImage,
+.recommendedBook img {
     display: block;
     width: 180px;
     max-width: 100%;
     height: 270px;
     margin: 0 auto 20px;
     object-fit: cover;
-    object-position: center;
 }
 
-.booksPage .book h2 {
+.book h2 {
     min-height: 72px;
     font-size: 20px;
     line-height: 1.2;
     overflow-wrap: anywhere;
 }
 
-.booksPage .bookGenre {
+.bookGenre {
     font-weight: bold;
 }
 
-.booksPage .bookPrice {
+.bookPrice {
     margin-top: auto;
     padding-top: 10px;
     color: #88563B;
@@ -227,73 +243,326 @@ body.booksPage {
     font-weight: bold;
 }
 
-/* Book buttons */
-.booksPage .favouriteButton,
-.booksPage .cartButton {
-    width: 100%;
+.favouriteButton,
+.cartButton {
     min-height: 44px;
+    width: 100%;
     margin-top: 8px;
     padding: 10px;
     border: 1px solid #005246;
     border-radius: 4px;
 }
 
-.booksPage .favouriteButton {
+.favouriteButton {
     color: #005246;
     background-color: #FFE8D2;
 }
 
-.booksPage .cartButton,
-.booksPage .favouriteButton[aria-pressed="true"] {
+.cartButton,
+.favouriteButton[aria-pressed="true"],
+#favouriteFilter[aria-pressed="true"] {
     color: white;
     background-color: #005246;
 }
 
-.booksPage button:hover {
-    opacity: 0.85;
+/* Fintan MacKay - Cart page */
+.cartPage #main {
+    max-width: 1140px;
+    margin-bottom: 70px;
 }
 
-.booksPage a:focus-visible,
-.booksPage button:focus-visible,
-.booksPage input:focus-visible,
-.booksPage select:focus-visible {
-    outline: 3px solid #005246;
-    outline-offset: 3px;
-    box-shadow: none;
+.cartPage h1 {
+    margin-bottom: 8px;
+    color: #005246;
+    font-size: 40px;
+    font-weight: bold;
 }
 
-/* Footer */
-.booksPage #footer {
+#cartItemCount {
+    color: #88563B;
+    text-align: center;
+}
+
+#cartSearchMessage:empty {
+    display: none;
+}
+
+.cartLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+}
+
+.cartItem {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) auto;
+    gap: 20px;
+    margin-bottom: 22px;
+    padding: 16px;
+    border: 2px solid lightgrey;
+    border-radius: 20px;
+}
+
+.cartCover {
+    width: 90px;
+    height: 135px;
+    object-fit: cover;
+}
+
+.cartTitle {
+    font-size: 22px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.itemDetails p {
+    margin-bottom: 7px;
+}
+
+.cartAuthor,
+.unitPrice,
+.deliveryNote {
+    color: #88563B;
+}
+
+.unitPrice,
+.deliveryNote,
+.demoNote,
+#checkoutMessage,
+#promoMessage {
+    font-size: 14px;
+}
+
+.itemActions {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.itemTotal {
+    color: #F16D1E;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.removeItem {
+    min-height: 44px;
+    padding: 5px;
+    border: none;
+    color: #88563B;
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+.quantityControls {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 25px;
+    background-color: lightgrey;
+}
+
+.quantityControls button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    color: #005246;
+    background-color: transparent;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.itemQuantity {
+    min-width: 30px;
+    text-align: center;
+}
+
+.emptyCart {
+    padding: 40px 20px;
+    border: 2px solid lightgrey;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.emptyCart a,
+.continueShopping {
+    color: #005246;
+    font-weight: bold;
+}
+
+.continueShopping {
+    display: inline-block;
+    padding: 10px 0;
+}
+
+/* Fintan MacKay - Order summary and promo code */
+.orderSummary {
+    padding: 28px;
+    border-radius: 20px;
+    background-color: #FFE8D2;
+}
+
+.orderSummary h2 {
+    margin-bottom: 30px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.summaryAmounts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.summaryAmounts dt {
+    font-weight: normal;
+}
+
+.summaryAmounts dd {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.summaryAmounts .totalRow {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #88563B;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.totalRow dt {
+    font-weight: bold;
+}
+
+#total {
+    color: #F16D1E;
+}
+
+.promoControls {
+    display: flex;
+    gap: 10px;
+}
+
+#promoCode {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 24px;
+    color: #005246;
+    background-color: white;
+}
+
+#applyPromo {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 24px;
+    color: #005246;
+    background-color: lightgrey;
+    font-weight: bold;
+}
+
+#promoMessage,
+.demoNote,
+#checkoutMessage,
+.deliveryNote {
+    margin-top: 12px;
+}
+
+#checkoutButton {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 28px;
+    color: white;
+    background-color: #F16D1E;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.deliveryNote {
+    text-align: center;
+}
+
+/* Recommended books */
+.recommendations {
+    margin-top: 55px;
+}
+
+.recommendations h2 {
+    margin-bottom: 35px;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.recommendedGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.recommendedBook {
+    color: #005246;
+    text-align: center;
+    text-decoration: none;
+}
+
+.recommendedBook h3 {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.recommendedBook:hover h3 {
+    text-decoration: underline;
+}
+
+.recommendedPrice {
+    color: #F16D1E;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Footer styles */
+#footer {
     padding: 20px 0;
     background-color: #F8B68E;
 }
 
-.booksPage .footerContent {
+.footerContent {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 20px;
 }
 
-.booksPage .footerName {
+.footerName {
     margin: 0;
-    font-size: 16px;
     font-weight: bold;
 }
 
-.booksPage .footerCentre {
+.footerCentre {
     grid-column: 2;
     text-align: center;
 }
 
-.booksPage .socialLinks {
+.socialLinks {
     display: flex;
     justify-content: center;
-    align-items: center;
     gap: 12px;
 }
 
-.booksPage .socialLinks a {
+.socialLinks a {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -302,57 +571,99 @@ body.booksPage {
     border-radius: 5px;
     color: #F8B68E;
     background-color: #88563B;
+    font-size: 26px;
     text-decoration: none;
 }
 
-.booksPage .socialLinks i {
-    font-size: 26px;
-    line-height: 1;
-}
-
-.booksPage .socialLinks a:hover {
+.socialLinks a:hover {
     color: #88563B;
     background-color: #FFE8D2;
 }
 
-.booksPage .copyright {
+.copyright {
     margin: 8px 0 0;
     font-size: 12px;
 }
 
 /* Smaller screens */
+@media (max-width: 991px) {
+    .cartLayout {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 767px) {
-    .booksPage h1 {
+    h1 {
         font-size: 28px;
     }
 
-    .booksPage .headerContent {
+    .cartPage h1 {
+        font-size: 32px;
+    }
+
+    .headerContent {
         grid-template-columns: 1fr auto;
         gap: 12px;
     }
 
-    .booksPage .mainNav {
+    .mainNav {
         grid-column: 1 / -1;
         grid-row: 2;
         gap: 16px;
     }
 
-    .booksPage .mainNav a {
-        font-size: 16px;
+    .mainNav a {
+        font-size: 18px;
     }
 
-    .booksPage .bookToolbar,
-    .booksPage .footerContent {
+    .bookToolbar,
+    .footerContent {
         grid-template-columns: 1fr;
         text-align: center;
     }
 
-    .booksPage #bookCount,
-    .booksPage .footerCentre {
+    #bookCount,
+    .footerCentre {
         grid-column: 1;
     }
 
-    .booksPage #favouriteFilter {
+    #favouriteFilter {
         justify-self: center;
+    }
+
+    .recommendedGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .cartItem {
+        grid-template-columns: 70px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .cartCover {
+        grid-row: 1 / 3;
+        width: 70px;
+        height: 105px;
+    }
+
+    .cartTitle {
+        font-size: 18px;
+    }
+
+    .itemActions {
+        grid-column: 2;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .orderSummary {
+        padding: 22px;
+    }
+
+    .recommendedGrid {
+        grid-template-columns: 1fr;
     }
 }
