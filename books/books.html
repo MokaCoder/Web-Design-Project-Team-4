@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Browse 4Books. Search books by title, author or genre, save favourites and add books to your cart.">
+    <meta name="description" content="Browse 4Books, search by title, author or genre, save favourites and add books to your cart.">
 
     <title>Books | 4Books</title>
 
@@ -13,7 +13,7 @@
     <!-- Social and search icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 
-    <!-- Our stylesheet and JavaScript -->
+    <!-- Shared CSS and JavaScript -->
     <link rel="stylesheet" href="../stylesheet/style.css">
     <script src="../javascript/script.js" defer></script>
 </head>
@@ -32,14 +32,16 @@
                      height="64">
             </a>
 
+            <!-- Navigation -->
             <nav class="mainNav" aria-label="Main navigation">
                 <a href="../index.html">Home</a>
                 <a href="books.html" aria-current="page">Shop</a>
+                <a href="../about/about.html">About</a>
                 <a href="../contact/contact.html">Contact us</a>
                 <a href="../cart/cart.html">Cart (<span id="cartCount">0</span>)</a>
             </nav>
 
-            <!-- Header search -->
+            <!-- Search -->
             <div class="headerSearch">
 
                 <button type="button"
@@ -70,7 +72,7 @@
         </div>
     </header>
 
-    <!-- Main content -->
+    <!-- Fintan MacKay - Books page -->
     <main id="main" class="container">
 
         <h1>Find your next favourite read</h1>
@@ -116,9 +118,7 @@
             </div>
 
             <div class="col-12 col-sm-6 col-lg-3">
-                <button type="button" id="resetFilters">
-                    Reset filters
-                </button>
+                <button type="button" id="resetFilters">Reset filters</button>
             </div>
 
         </div>
@@ -127,7 +127,7 @@
         <div class="bookToolbar">
 
             <p id="bookCount" role="status" aria-live="polite">
-                Showing 35 of 35 books
+                Showing 36 of 36 books
             </p>
 
             <button type="button" id="favouriteFilter" aria-pressed="false">
@@ -143,10 +143,10 @@
         </p>
 
         <noscript>
-            <p>Please enable JavaScript to use the search, filters, favourites and cart buttons.</p>
+            <p>Please enable JavaScript to use search, filters, favourites and cart buttons.</p>
         </noscript>
 
-        <!-- Book cards -->
+        <!-- Fintan MacKay - Book cards -->
         <div id="bookList" class="row g-4">
 
             <!-- Sci-Fi books -->
@@ -154,11 +154,11 @@
                  data-id="book4" data-title="Dune"
                  data-author="Frank Herbert" data-genre="Sci-Fi" data-price="15.99">
                 <article class="book">
-                    <img src="../images/Dune.jpg" alt="Dune book cover" class="bookImage" loading="lazy">
+                    <img src="../images/Dune.jpg" alt="Dune" class="bookImage" loading="lazy">
                     <h2>Dune</h2>
                     <p>Frank Herbert</p>
                     <p class="bookGenre">Sci-Fi</p>
-                    <p>Description placeholder.</p>
+                    <p>Sandworms, desert warfare and a universe-altering spice on a deadly planet where survival is all down to the mind of the most astute.</p>
                     <p class="bookPrice">€15.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -169,11 +169,11 @@
                  data-id="book11" data-title="The Martian"
                  data-author="Andy Weir" data-genre="Sci-Fi" data-price="12.99">
                 <article class="book">
-                    <img src="../images/theMartian.jpg" alt="The Martian book cover" class="bookImage" loading="lazy">
+                    <img src="../images/theMartian.jpg" alt="The Martian" class="bookImage" loading="lazy">
                     <h2>The Martian</h2>
                     <p>Andy Weir</p>
                     <p class="bookGenre">Sci-Fi</p>
-                    <p>Description placeholder.</p>
+                    <p>Left on a dead planet with supplies dwindling, one very clever astronaut turns pure science into a battle to get home.</p>
                     <p class="bookPrice">€12.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -184,11 +184,11 @@
                  data-id="book12" data-title="Project Hail Mary"
                  data-author="Andy Weir" data-genre="Sci-Fi" data-price="14.99">
                 <article class="book">
-                    <img src="../images/ProjectHailMary.jpg" alt="Project Hail Mary book cover" class="bookImage" loading="lazy">
+                    <img src="../images/ProjectHailMary.jpg" alt="Project Hail Mary" class="bookImage" loading="lazy">
                     <h2>Project Hail Mary</h2>
                     <p>Andy Weir</p>
                     <p class="bookGenre">Sci-Fi</p>
-                    <p>Description placeholder.</p>
+                    <p>Science teacher Ryland Grace wakes up alone in deep space with no memory of who he is and has to race against time to save humanity using science and sheer bloody determination.</p>
                     <p class="bookPrice">€14.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -199,11 +199,11 @@
                  data-id="book13" data-title="The Hitchhiker's Guide to the Galaxy"
                  data-author="Douglas Adams" data-genre="Sci-Fi" data-price="11.99">
                 <article class="book">
-                    <img src="../images/TheHitchhikersGuidetotheGalaxy.jpg" alt="The Hitchhiker's Guide to the Galaxy book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheHitchhikersGuidetotheGalaxy.jpg" alt="The Hitchhiker's Guide to the Galaxy" class="bookImage" loading="lazy">
                     <h2>The Hitchhiker's Guide to the Galaxy</h2>
                     <p>Douglas Adams</p>
                     <p class="bookGenre">Sci-Fi</p>
-                    <p>Description placeholder.</p>
+                    <p>Earth is vaporised in order to make a hyperspace bypass and one very bewildered human is flung into the most absurd, hilarious cosmic chaos.</p>
                     <p class="bookPrice">€11.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -214,11 +214,11 @@
                  data-id="book14" data-title="I, Robot"
                  data-author="Isaac Asimov" data-genre="Sci-Fi" data-price="10.99">
                 <article class="book">
-                    <img src="../images/IRobot.jpg" alt="I, Robot book cover" class="bookImage" loading="lazy">
+                    <img src="../images/IRobot.jpg" alt="I, Robot" class="bookImage" loading="lazy">
                     <h2>I, Robot</h2>
                     <p>Isaac Asimov</p>
                     <p class="bookGenre">Sci-Fi</p>
-                    <p>Description placeholder.</p>
+                    <p>Clever twists and tense moral dilemmas put the rules designed to keep the machines harmless to the test and in the process show just how human artificial minds can feel.</p>
                     <p class="bookPrice">€10.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -230,11 +230,11 @@
                  data-id="book9" data-title="Harry Potter and the Philosopher's Stone"
                  data-author="J. K. Rowling" data-genre="Fantasy" data-price="12.99">
                 <article class="book">
-                    <img src="../images/HarryPotter.jpg" alt="Harry Potter and the Philosopher's Stone book cover" class="bookImage" loading="lazy">
+                    <img src="../images/HarryPotter.jpg" alt="Harry Potter and the Philosopher's Stone" class="bookImage" loading="lazy">
                     <h2>Harry Potter and the Philosopher's Stone</h2>
                     <p>J. K. Rowling</p>
                     <p class="bookGenre">Fantasy</p>
-                    <p>Description placeholder.</p>
+                    <p>An ordinary boy who discovers he's in fact extraordinary and enters a world of magic, danger and lifelong friendship.</p>
                     <p class="bookPrice">€12.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -245,11 +245,11 @@
                  data-id="book1" data-title="The Hobbit"
                  data-author="J. R. R. Tolkien" data-genre="Fantasy" data-price="14.99">
                 <article class="book">
-                    <img src="../images/TheHobbit.jpg" alt="The Hobbit book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheHobbit.jpg" alt="The Hobbit" class="bookImage" loading="lazy">
                     <h2>The Hobbit</h2>
                     <p>J. R. R. Tolkien</p>
                     <p class="bookGenre">Fantasy</p>
-                    <p>Description placeholder.</p>
+                    <p>The Hobbit is the unforgettable story of Bilbo, a peace-loving hobbit, who embarks on a strange and magical adventure facing trolls, riddles in the dark and a dragon that breathes fire.</p>
                     <p class="bookPrice">€14.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -260,11 +260,11 @@
                  data-id="book10" data-title="A Game of Thrones"
                  data-author="George R. R. Martin" data-genre="Fantasy" data-price="15.99">
                 <article class="book">
-                    <img src="../images/aGameofThrones.jpg" alt="A Game of Thrones book cover" class="bookImage" loading="lazy">
+                    <img src="../images/aGameofThrones.jpg" alt="A Game of Thrones" class="bookImage" loading="lazy">
                     <h2>A Game of Thrones</h2>
                     <p>George R. R. Martin</p>
                     <p class="bookGenre">Fantasy</p>
-                    <p>Description placeholder.</p>
+                    <p>Betrayal, bloodlines and the threat of winter from the ice all come together in a bloody struggle for the Iron Throne where no one is safe and power is bought at a very high price.</p>
                     <p class="bookPrice">€15.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -275,11 +275,11 @@
                  data-id="book8" data-title="The Lion, the Witch and the Wardrobe"
                  data-author="C. S. Lewis" data-genre="Fantasy" data-price="10.99">
                 <article class="book">
-                    <img src="../images/Narnia.jpg" alt="The Lion, the Witch and the Wardrobe book cover" class="bookImage" loading="lazy">
+                    <img src="../images/Narnia.jpg" alt="The Lion, the Witch and the Wardrobe" class="bookImage" loading="lazy">
                     <h2>The Lion, the Witch and the Wardrobe</h2>
                     <p>C. S. Lewis</p>
                     <p class="bookGenre">Fantasy</p>
-                    <p>Description placeholder.</p>
+                    <p>Walk past the coats in an old wardrobe and you're in a snowy kingdom of talking beasts, dark magic and an absolutely brilliant adventure in the land of Narnia</p>
                     <p class="bookPrice">€10.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -291,11 +291,11 @@
                  data-id="book15" data-title="IT"
                  data-author="Stephen King" data-genre="Horror" data-price="14.99">
                 <article class="book">
-                    <img src="../images/IT.jpg" alt="IT book cover" class="bookImage" loading="lazy">
+                    <img src="../images/IT.jpg" alt="IT" class="bookImage" loading="lazy">
                     <h2>IT</h2>
                     <p>Stephen King</p>
                     <p class="bookGenre">Horror</p>
-                    <p>Description placeholder.</p>
+                    <p>Decades after surviving their nightmare in the shadows of Derry, these childhood friends are forced to face a shapeshifting monster that feeds on fear if they want to survive.</p>
                     <p class="bookPrice">€14.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -306,11 +306,11 @@
                  data-id="book16" data-title="The Shining"
                  data-author="Stephen King" data-genre="Horror" data-price="12.99">
                 <article class="book">
-                    <img src="../images/TheShining.jpg" alt="The Shining book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheShining.jpg" alt="The Shining" class="bookImage" loading="lazy">
                     <h2>The Shining</h2>
                     <p>Stephen King</p>
                     <p class="bookGenre">Horror</p>
-                    <p>Description placeholder.</p>
+                    <p>Isolated in a massive hotel for the entire winter, cabin fever and the ghosts gradually turn the family's stay into a real nightmare.</p>
                     <p class="bookPrice">€12.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -321,11 +321,11 @@
                  data-id="book17" data-title="Dracula"
                  data-author="Bram Stoker" data-genre="Horror" data-price="9.99">
                 <article class="book">
-                    <img src="../images/Dracula.jpg" alt="Dracula book cover" class="bookImage" loading="lazy">
+                    <img src="../images/Dracula.jpg" alt="Dracula" class="bookImage" loading="lazy">
                     <h2>Dracula</h2>
                     <p>Bram Stoker</p>
                     <p class="bookGenre">Horror</p>
-                    <p>Description placeholder.</p>
+                    <p>Isolated in a massive hotel for the entire winter, cabin fever and the ghosts gradually turn the family's stay into a real nightmare.</p>
                     <p class="bookPrice">€9.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -336,11 +336,11 @@
                  data-id="book18" data-title="Frankenstein"
                  data-author="Mary Shelley" data-genre="Horror" data-price="9.99">
                 <article class="book">
-                    <img src="../images/Frankenstein.jpg" alt="Frankenstein book cover" class="bookImage" loading="lazy">
+                    <img src="../images/Frankenstein.jpg" alt="Frankenstein" class="bookImage" loading="lazy">
                     <h2>Frankenstein</h2>
                     <p>Mary Shelley</p>
                     <p class="bookGenre">Horror</p>
-                    <p>Description placeholder.</p>
+                    <p>A scientist in an attempt to conquer death creates a monster which is then left to struggle with rejection, rage and the fundamental question of what it means to be human.</p>
                     <p class="bookPrice">€9.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -351,11 +351,11 @@
                  data-id="book19" data-title="The Exorcist"
                  data-author="William Peter Blatty" data-genre="Horror" data-price="11.99">
                 <article class="book">
-                    <img src="../images/TheExorcist.jpg" alt="The Exorcist book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheExorcist.jpg" alt="The Exorcist" class="bookImage" loading="lazy">
                     <h2>The Exorcist</h2>
                     <p>William Peter Blatty</p>
                     <p class="bookGenre">Horror</p>
-                    <p>Description placeholder.</p>
+                    <p>When all the medical and scientific explanations in the world have failed to account for a child's horrific transformation, two priests step into the pure darkness.</p>
                     <p class="bookPrice">€11.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -367,11 +367,11 @@
                  data-id="book32" data-title="It Ends with Us"
                  data-author="Colleen Hoover" data-genre="Romance" data-price="12.99">
                 <article class="book">
-                    <img src="../images/ItEndsWithUs.jpg" alt="It Ends with Us book cover" class="bookImage" loading="lazy">
+                    <img src="../images/ItEndsWithUs.jpg" alt="It Ends with Us" class="bookImage" loading="lazy">
                     <h2>It Ends with Us</h2>
                     <p>Colleen Hoover</p>
                     <p class="bookGenre">Romance</p>
-                    <p>Description placeholder.</p>
+                    <p>A woman caught between a brilliant new love and the painful realities of the past has to make a decision that will change everything.</p>
                     <p class="bookPrice">€12.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -382,11 +382,11 @@
                  data-id="book33" data-title="Me Before You"
                  data-author="Jojo Moyes" data-genre="Romance" data-price="11.99">
                 <article class="book">
-                    <img src="../images/MeBeforeYou.jpg" alt="Me Before You book cover" class="bookImage" loading="lazy">
+                    <img src="../images/MeBeforeYou.jpg" alt="Me Before You" class="bookImage" loading="lazy">
                     <h2>Me Before You</h2>
                     <p>Jojo Moyes</p>
                     <p class="bookGenre">Romance</p>
-                    <p>Description placeholder.</p>
+                    <p>Two very guarded souls crashing together in a beautifully written, devastatingly poignant story about love, courage and the very act of choosing how you want to live your own life.</p>
                     <p class="bookPrice">€11.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -397,11 +397,11 @@
                  data-id="book6" data-title="Pride and Prejudice"
                  data-author="Jane Austen" data-genre="Romance" data-price="9.99">
                 <article class="book">
-                    <img src="../images/PrideandPrejudice.jpg" alt="Pride and Prejudice book cover" class="bookImage" loading="lazy">
+                    <img src="../images/PrideandPrejudice.jpg" alt="Pride and Prejudice" class="bookImage" loading="lazy">
                     <h2>Pride and Prejudice</h2>
                     <p>Jane Austen</p>
                     <p class="bookGenre">Romance</p>
-                    <p>Description placeholder.</p>
+                    <p> With first impressions all completely wrong and a very slow-burn romance, this indeed makes this a classic 'enemies to lovers' story which is absolutely charming.</p>
                     <p class="bookPrice">€9.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -412,11 +412,11 @@
                  data-id="book34" data-title="The Fault in Our Stars"
                  data-author="John Green" data-genre="Romance" data-price="10.99">
                 <article class="book">
-                    <img src="../images/TheFaultinOurStars.jpg" alt="The Fault in Our Stars book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheFaultinOurStars.jpg" alt="The Fault in Our Stars" class="bookImage" loading="lazy">
                     <h2>The Fault in Our Stars</h2>
                     <p>John Green</p>
                     <p class="bookGenre">Romance</p>
-                    <p>Description placeholder.</p>
+                    <p>Funny, fierce and absolutely unforgettable. Two teens who absolutely no way are going to let their illness define their moments or in any way restrict the depth of their love.</p>
                     <p class="bookPrice">€10.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -427,11 +427,11 @@
                  data-id="book35" data-title="The Love Hypothesis"
                  data-author="Ali Hazelwood" data-genre="Romance" data-price="12.99">
                 <article class="book">
-                    <img src="../images/TheLoveHypothesis.jpg" alt="The Love Hypothesis book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheLoveHypothesis.jpg" alt="The Love Hypothesis" class="bookImage" loading="lazy">
                     <h2>The Love Hypothesis</h2>
                     <p>Ali Hazelwood</p>
                     <p class="bookGenre">Romance</p>
-                    <p>Description placeholder.</p>
+                    <p>A fake dating arrangement between a rather frazzled PhD student and a rather grumpy professor which very quickly becomes something far more than anyone had ever anticipated.</p>
                     <p class="bookPrice">€12.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -442,11 +442,11 @@
                  data-id="book36" data-title="The Notebook"
                  data-author="Nicholas Sparks" data-genre="Romance" data-price="10.99">
                 <article class="book">
-                    <img src="../images/TheNotebook.jpg" alt="The Notebook book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheNotebook.jpg" alt="The Notebook" class="bookImage" loading="lazy">
                     <h2>The Notebook</h2>
                     <p>Nicholas Sparks</p>
                     <p class="bookGenre">Romance</p>
-                    <p>Description placeholder.</p>
+                    <p> A love so potent it can survive war, distance and the passage of time (and indeed the gradual erosion of memory) and is still capable of moving you.</p>
                     <p class="bookPrice">€10.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -458,11 +458,11 @@
                  data-id="book20" data-title="And Then There Were None"
                  data-author="Agatha Christie" data-genre="Crime &amp; Mystery" data-price="10.99">
                 <article class="book">
-                    <img src="../images/AndThenThereWereNone.jpg" alt="And Then There Were None book cover" class="bookImage" loading="lazy">
+                    <img src="../images/AndThenThereWereNone.jpg" alt="And Then There Were None" class="bookImage" loading="lazy">
                     <h2>And Then There Were None</h2>
                     <p>Agatha Christie</p>
                     <p class="bookGenre">Crime &amp; Mystery</p>
-                    <p>Description placeholder.</p>
+                    <p>10 people marooned on a remote island with no way off, realising the killer is one of them and the countdown from the nasty rhyme has already started.</p>
                     <p class="bookPrice">€10.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -473,11 +473,11 @@
                  data-id="book21" data-title="Murder on the Orient Express"
                  data-author="Agatha Christie" data-genre="Crime &amp; Mystery" data-price="10.99">
                 <article class="book">
-                    <img src="../images/MurderontheOrientExpress.jpg" alt="Murder on the Orient Express book cover" class="bookImage" loading="lazy">
+                    <img src="../images/MurderontheOrientExpress.jpg" alt="Murder on the Orient Express" class="bookImage" loading="lazy">
                     <h2>Murder on the Orient Express</h2>
                     <p>Agatha Christie</p>
                     <p class="bookGenre">Crime &amp; Mystery</p>
-                    <p>Description placeholder.</p>
+                    <p>Snowbound on a luxury train with 12 suspects and a murder in a locked room. Poirot has to find out what's really going on.</p>
                     <p class="bookPrice">€10.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -488,11 +488,11 @@
                  data-id="book22" data-title="The Hound of the Baskervilles"
                  data-author="Arthur Conan Doyle" data-genre="Crime &amp; Mystery" data-price="9.99">
                 <article class="book">
-                    <img src="../images/SherlockHolmeTheHoundoftheBaskervilles.jpg" alt="The Hound of the Baskervilles book cover" class="bookImage" loading="lazy">
+                    <img src="../images/SherlockHolmeTheHoundoftheBaskervilles.jpg" alt="The Hound of the Baskervilles" class="bookImage" loading="lazy">
                     <h2>The Hound of the Baskervilles</h2>
                     <p>Arthur Conan Doyle</p>
                     <p class="bookGenre">Crime &amp; Mystery</p>
-                    <p>Description placeholder.</p>
+                    <p>Fog-bound moors, an ancient curse and a monstrous hound. One of Sherlock Holmes' most atmospheric cases.</p>
                     <p class="bookPrice">€9.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -503,11 +503,11 @@
                  data-id="book23" data-title="The Girl with the Dragon Tattoo"
                  data-author="Stieg Larsson" data-genre="Crime &amp; Mystery" data-price="12.99">
                 <article class="book">
-                    <img src="../images/TheGirlWithTheDragonTattoo.jpg" alt="The Girl with the Dragon Tattoo book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheGirlWithTheDragonTattoo.jpg" alt="The Girl with the Dragon Tattoo" class="bookImage" loading="lazy">
                     <h2>The Girl with the Dragon Tattoo</h2>
                     <p>Stieg Larsson</p>
                     <p class="bookGenre">Crime &amp; Mystery</p>
-                    <p>Description placeholder.</p>
+                    <p>A hacker of the very highest order and a very determined investigator go in search of a family scandal which has been buried for years and which is absolutely not going to stay buried.</p>
                     <p class="bookPrice">€12.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -518,11 +518,11 @@
                  data-id="book3" data-title="The Thursday Murder Club"
                  data-author="Richard Osman" data-genre="Crime &amp; Mystery" data-price="11.99">
                 <article class="book">
-                    <img src="../images/TheThursdayMurderClub.jpg" alt="The Thursday Murder Club book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheThursdayMurderClub.jpg" alt="The Thursday Murder Club" class="bookImage" loading="lazy">
                     <h2>The Thursday Murder Club</h2>
                     <p>Richard Osman</p>
                     <p class="bookGenre">Crime &amp; Mystery</p>
-                    <p>Description placeholder.</p>
+                    <p>Tea, cake and sharp deduction are all part of their weekly ritual. They take a real local murder and a number of cold cases and turn them into their very favourite pastime.</p>
                     <p class="bookPrice">€11.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -534,11 +534,11 @@
                  data-id="book24" data-title="Gone Girl"
                  data-author="Gillian Flynn" data-genre="Thriller" data-price="11.99">
                 <article class="book">
-                    <img src="../images/GoneGirl.jpg" alt="Gone Girl book cover" class="bookImage" loading="lazy">
+                    <img src="../images/GoneGirl.jpg" alt="Gone Girl" class="bookImage" loading="lazy">
                     <h2>Gone Girl</h2>
                     <p>Gillian Flynn</p>
                     <p class="bookGenre">Thriller</p>
-                    <p>Description placeholder.</p>
+                    <p>A seemingly perfect marriage just about to implode overnight with the wife vanishing and every single revelation turning the truth on its head.</p>
                     <p class="bookPrice">€11.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -549,11 +549,11 @@
                  data-id="book25" data-title="The Da Vinci Code"
                  data-author="Dan Brown" data-genre="Thriller" data-price="12.99">
                 <article class="book">
-                    <img src="../images/THeDaVinciCode.jpg" alt="The Da Vinci Code book cover" class="bookImage" loading="lazy">
+                    <img src="../images/THeDaVinciCode.jpg" alt="The Da Vinci Code" class="bookImage" loading="lazy">
                     <h2>The Da Vinci Code</h2>
                     <p>Dan Brown</p>
                     <p class="bookGenre">Thriller</p>
-                    <p>Description placeholder.</p>
+                    <p>Secret societies, coded masterpieces and high stakes chases turn art history into a very exciting game of puzzles and mystery.</p>
                     <p class="bookPrice">€12.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -564,11 +564,11 @@
                  data-id="book26" data-title="The Girl on the Train"
                  data-author="Paula Hawkins" data-genre="Thriller" data-price="10.99">
                 <article class="book">
-                    <img src="../images/TheGirlontheTrain.jpg" alt="The Girl on the Train book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheGirlontheTrain.jpg" alt="The Girl on the Train" class="bookImage" loading="lazy">
                     <h2>The Girl on the Train</h2>
                     <p>Paula Hawkins</p>
                     <p class="bookGenre">Thriller</p>
-                    <p>Description placeholder.</p>
+                    <p>Every morning she watches that perfect couple from her train window, and then one morning she sees something that completely changes everything.</p>
                     <p class="bookPrice">€10.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -579,11 +579,11 @@
                  data-id="book27" data-title="The Housemaid"
                  data-author="Freida McFadden" data-genre="Thriller" data-price="11.99">
                 <article class="book">
-                    <img src="../images/TheHousemaid.jpg" alt="The Housemaid book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheHousemaid.jpg" alt="The Housemaid" class="bookImage" loading="lazy">
                     <h2>The Housemaid</h2>
                     <p>Freida McFadden</p>
                     <p class="bookGenre">Thriller</p>
-                    <p>Description placeholder.</p>
+                    <p>A fresh start with a wealthy family sounds like the perfect job until you realise you're in a situation of locked doors and some very disturbing psychological games.</p>
                     <p class="bookPrice">€11.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -595,11 +595,11 @@
                  data-id="book5" data-title="Atomic Habits"
                  data-author="James Clear" data-genre="Non-Fiction" data-price="18.99">
                 <article class="book">
-                    <img src="../images/AtomicHabits.jpg" alt="Atomic Habits book cover" class="bookImage" loading="lazy">
+                    <img src="../images/AtomicHabits.jpg" alt="Atomic Habits" class="bookImage" loading="lazy">
                     <h2>Atomic Habits</h2>
                     <p>James Clear</p>
                     <p class="bookGenre">Non-Fiction</p>
-                    <p>Description placeholder.</p>
+                    <p>Discover how small, repeatable daily changes can rewire your habits and compound to produce astonishing personal and professional results.</p>
                     <p class="bookPrice">€18.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -610,11 +610,11 @@
                  data-id="book28" data-title="Sapiens: A Brief History of Humankind"
                  data-author="Yuval Noah Harari" data-genre="Non-Fiction" data-price="17.99">
                 <article class="book">
-                    <img src="../images/SapiensAhistoryofHumankind.jpg" alt="Sapiens: A Brief History of Humankind book cover" class="bookImage" loading="lazy">
+                    <img src="../images/SapiensAhistoryofHumankind.jpg" alt="Sapiens: A Brief History of Humankind" class="bookImage" loading="lazy">
                     <h2>Sapiens: A Brief History of Humankind</h2>
                     <p>Yuval Noah Harari</p>
                     <p class="bookGenre">Non-Fiction</p>
-                    <p>Description placeholder.</p>
+                    <p>How the rather humble ape species went from being a species that foraged in small groups to actually going on to remake the planet. Quite a story really when you think about it.</p>
                     <p class="bookPrice">€17.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -625,11 +625,11 @@
                  data-id="book29" data-title="The Psychology of Money"
                  data-author="Morgan Housel" data-genre="Non-Fiction" data-price="16.99">
                 <article class="book">
-                    <img src="../images/ThePyschologyofMoney.jpg" alt="The Psychology of Money book cover" class="bookImage" loading="lazy">
+                    <img src="../images/ThePyschologyofMoney.jpg" alt="The Psychology of Money" class="bookImage" loading="lazy">
                     <h2>The Psychology of Money</h2>
                     <p>Morgan Housel</p>
                     <p class="bookGenre">Non-Fiction</p>
-                    <p>Description placeholder.</p>
+                    <p>Why building wealth isn't just about maths (it's about ego, patience, luck and how you deal with your own impulses).</p>
                     <p class="bookPrice">€16.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -640,11 +640,11 @@
                  data-id="book7" data-title="A Brief History of Time"
                  data-author="Stephen Hawking" data-genre="Non-Fiction" data-price="13.99">
                 <article class="book">
-                    <img src="../images/ABriefHistoryofTime.jpg" alt="A Brief History of Time book cover" class="bookImage" loading="lazy">
+                    <img src="../images/ABriefHistoryofTime.jpg" alt="A Brief History of Time" class="bookImage" loading="lazy">
                     <h2>A Brief History of Time</h2>
                     <p>Stephen Hawking</p>
                     <p class="bookGenre">Non-Fiction</p>
-                    <p>Description placeholder.</p>
+                    <p>From the Big Bang to black holes. Stephen Hawking takes the most mind boggling of physics and turns it into a compelling journey through the mysteries of space and time.</p>
                     <p class="bookPrice">€13.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -655,11 +655,11 @@
                  data-id="book30" data-title="Meditations"
                  data-author="Marcus Aurelius" data-genre="Non-Fiction" data-price="9.99">
                 <article class="book">
-                    <img src="../images/Meditations.jpg" alt="Meditations book cover" class="bookImage" loading="lazy">
+                    <img src="../images/Meditations.jpg" alt="Meditations" class="bookImage" loading="lazy">
                     <h2>Meditations</h2>
                     <p>Marcus Aurelius</p>
                     <p class="bookGenre">Non-Fiction</p>
-                    <p>Description placeholder.</p>
+                    <p>Battle-tested wisdom from a Roman emperor on how to stay calm in the face of chaos, how to master your own mind, and how to live a life of quiet strength.</p>
                     <p class="bookPrice">€9.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
@@ -670,12 +670,28 @@
                  data-id="book31" data-title="The Art of War"
                  data-author="Sun Tzu" data-genre="Non-Fiction" data-price="8.99">
                 <article class="book">
-                    <img src="../images/TheArtofWar.jpg" alt="The Art of War book cover" class="bookImage" loading="lazy">
+                    <img src="../images/TheArtofWar.jpg" alt="The Art of War" class="bookImage" loading="lazy">
                     <h2>The Art of War</h2>
                     <p>Sun Tzu</p>
                     <p class="bookGenre">Non-Fiction</p>
-                    <p>Description placeholder.</p>
+                    <p>Timelessly incisive wisdom on how to outwit the enemy, how to read the situation and how to win with absolutely no wasted effort at all.</p>
                     <p class="bookPrice">€8.99</p>
+                    <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
+                    <button type="button" class="cartButton">Add to cart</button>
+                </article>
+            </div>
+
+            <!-- New non-fiction book - example price -->
+            <div class="col-12 col-sm-6 col-lg-3 bookCard"
+                 data-id="book37" data-title="The Great Irish Bucket List"
+                 data-author="Catherine Gough" data-genre="Non-Fiction" data-price="14.99">
+                <article class="book">
+                    <img src="../images/TheGreatIrishBucketList.jpg" alt="The Great Irish Bucket List" class="bookImage" loading="lazy">
+                    <h2>The Great Irish Bucket List</h2>
+                    <p>Catherine Gough</p>
+                    <p class="bookGenre">Non-Fiction</p>
+                    <p>Wild coastlines, beautiful mountains, cosy pubs, ancient landmarks and all the rest of the stuff that will get you out and about in Ireland and properly see it.</p>
+                    <p class="bookPrice">€14.99</p>
                     <button type="button" class="favouriteButton" aria-pressed="false">Save favourite</button>
                     <button type="button" class="cartButton">Add to cart</button>
                 </article>
@@ -687,8 +703,6 @@
     <!-- Footer -->
     <footer id="footer">
         <div class="container footerContent">
-
-            <p class="footerName">BOOK SHOP</p>
 
             <div class="footerCentre">
 
