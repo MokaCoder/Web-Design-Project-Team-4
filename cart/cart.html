@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review your 4Books cart, update quantities and see your order total.">
+
+    <title>Your cart | 4Books</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+    <!-- Social and search icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <!-- Shared CSS and JavaScript -->
+    <link rel="stylesheet" href="../stylesheet/style.css">
+    <script src="../javascript/script.js" defer></script>
+</head>
+
+<body class="cartPage">
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container headerContent">
+
+            <a href="../index.html" class="logo">
+                <img src="../images/Logo_4Books.svg"
+                     alt="4Books home"
+                     class="logoImage"
+                     width="80"
+                     height="64">
+            </a>
+
+            <!-- Navigation -->
+            <nav class="mainNav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="../books/books.html">Shop</a>
+                <a href="../about/about.html">About</a>
+                <a href="../contact/contact.html">Contact us</a>
+                <a href="cart.html" aria-current="page">
+                    Cart (<span id="cartCount">0</span>)
+                </a>
+            </nav>
+
+            <!-- Search -->
+            <div class="headerSearch">
+
+                <button type="button"
+                        id="searchToggle"
+                        class="searchToggle"
+                        aria-label="Open book search"
+                        aria-expanded="false"
+                        aria-controls="headerSearchBox">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                </button>
+
+                <div id="headerSearchBox"
+                     class="headerSearchBox"
+                     role="search"
+                     aria-label="Cart search"
+                     hidden>
+
+                    <label for="searchInput">Search books in your cart</label>
+
+                    <input type="search"
+                           id="searchInput"
+                           class="form-control"
+                           placeholder="Title, author or genre">
+
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main id="main" class="container">
+
+        <h1>Your cart</h1>
+
+        <p id="cartItemCount" role="status" aria-live="polite">0 items</p>
+        <p id="cartMessage" role="status" aria-live="polite"></p>
+
+        <noscript>
+            <p>Please enable JavaScript to view and update your saved cart.</p>
+        </noscript>
+
+        <div class="cartLayout">
+
+            <!-- Books in the cart -->
+            <section aria-label="Books in your cart">
+
+                <div id="emptyCart" class="emptyCart" hidden>
+                    <h2>Your cart is empty</h2>
+                    <p>Visit the shop and add a book to get started.</p>
+                    <a href="../books/books.html" id="browseBooks">Browse books</a>
+                </div>
+
+                <p id="cartSearchMessage" role="status" aria-live="polite"></p>
+
+                <p id="noCartMatches" hidden>
+                    No books in your cart match this search.
+                    Clear the search to see all your books.
+                </p>
+
+                <div id="cartItems"></div>
+
+                <a href="../books/books.html" class="continueShopping">
+                    &larr; Continue shopping
+                </a>
+
+            </section>
+
+            <!-- Order summary -->
+            <aside aria-labelledby="summaryHeading">
+
+                <div class="orderSummary">
+
+                    <h2 id="summaryHeading">Order summary</h2>
+
+                    <dl class="summaryAmounts">
+
+                        <div>
+                            <dt>Subtotal</dt>
+                            <dd id="subtotal">€0.00</dd>
+                        </div>
+
+                        <div>
+                            <dt>Shipping</dt>
+                            <dd id="shipping">€0.00</dd>
+                        </div>
+
+                        <div>
+                            <dt>Discount</dt>
+                            <dd id="discount">€0.00</dd>
+                        </div>
+
+                        <div class="totalRow">
+                            <dt>Total</dt>
+                            <dd id="total">€0.00</dd>
+                        </div>
+
+                    </dl>
+
+                    <!-- Promo code -->
+                    <form id="promoForm">
+
+                        <label for="promoCode">Promo code</label>
+
+                        <div class="promoControls">
+
+                            <input type="text"
+                                   id="promoCode"
+                                   autocomplete="off"
+                                   maxlength="20"
+                                   disabled>
+
+                            <button type="submit" id="applyPromo" disabled>
+                                Apply
+                            </button>
+
+                        </div>
+
+                        <p id="promoMessage" role="status" aria-live="polite"></p>
+
+                    </form>
+
+                    <button type="button" id="checkoutButton" disabled>
+                        Checkout
+                    </button>
+
+                    <p class="demoNote">
+                        <b>STUDENT PROJECT FOR N.C.I. :<br> DEMO CHECKOUT ONLY.</b>
+                    </p>
+
+                    <p id="checkoutMessage" role="status" aria-live="polite"></p>
+
+                </div>
+
+                <p id="deliveryNote" class="deliveryNote"></p>
+
+            </aside>
+        </div>
+
+        <!-- JavaScript copies this row for each book -->
+        <template id="cartItemTemplate">
+
+            <article class="cartItem">
+
+                <img class="cartCover"
+                     alt="Book cover"
+                     width="90"
+                     height="135"
+                     loading="lazy">
+
+                <div class="itemDetails">
+
+                    <h2 class="cartTitle"></h2>
+                    <p class="cartAuthor"></p>
+                    <p class="cartFormat"></p>
+                    <p class="unitPrice"></p>
+
+                    <div class="quantityControls" role="group">
+                        <button type="button" class="decreaseQuantity">&minus;</button>
+                        <output class="itemQuantity"></output>
+                        <button type="button" class="increaseQuantity">+</button>
+                    </div>
+
+                </div>
+
+                <div class="itemActions">
+                    <p class="itemTotal"></p>
+                    <button type="button" class="removeItem">Remove</button>
+                </div>
+
+            </article>
+
+        </template>
+
+        <!-- Recommended books -->
+        <section class="recommendations" aria-labelledby="recommendationHeading">
+
+            <h2 id="recommendationHeading">You may also like</h2>
+
+            <div class="recommendedGrid">
+
+                <a href="../books/books.html?search=Dune" class="recommendedBook">
+                    <img src="../images/Dune.jpg" alt="Dune book cover" width="180" height="270" loading="lazy">
+                    <h3>Dune</h3>
+                    <p>Frank Herbert</p>
+                    <p class="recommendedPrice">€15.99</p>
+                </a>
+
+                <a href="../books/books.html?search=The%20Martian" class="recommendedBook">
+                    <img src="../images/theMartian.jpg" alt="The Martian book cover" width="180" height="270" loading="lazy">
+                    <h3>The Martian</h3>
+                    <p>Andy Weir</p>
+                    <p class="recommendedPrice">€12.99</p>
+                </a>
+
+                <a href="../books/books.html?search=The%20Hobbit" class="recommendedBook">
+                    <img src="../images/TheHobbit.jpg" alt="The Hobbit book cover" width="180" height="270" loading="lazy">
+                    <h3>The Hobbit</h3>
+                    <p>J. R. R. Tolkien</p>
+                    <p class="recommendedPrice">€14.99</p>
+                </a>
+
+                <a href="../books/books.html?search=Atomic%20Habits" class="recommendedBook">
+                    <img src="../images/AtomicHabits.jpg" alt="Atomic Habits book cover" width="180" height="270" loading="lazy">
+                    <h3>Atomic Habits</h3>
+                    <p>James Clear</p>
+                    <p class="recommendedPrice">€18.99</p>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container footerContent">
+
+            <div class="footerCentre">
+
+                <nav class="socialLinks" aria-label="Social media">
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook, opens in a new tab">
+                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, opens in a new tab">
+                        <i class="bi bi-instagram" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp, opens in a new tab">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X, opens in a new tab">
+                        <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab">
+                        <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    </a>
+                </nav>
+
+                <p class="copyright">&copy; Copyright 2026</p>
+
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
