@@ -1,40 +1,45 @@
-// Books page
+// Fintan MacKay - Books and Cart JavaScript
+
+// Finds the website folder from this shared JavaScript file
+var fourBooksRoot = new URL("../", document.currentScript.src).href;
+
+// Runs the code after the page has loaded
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Finds the book cards and controls
+    // Gets the page controls and saved selections
     var bookCards = document.querySelectorAll(".bookCard");
-
-    if (bookCards.length === 0) {
-        return;
-    }
-
-    var bookList = document.getElementById("bookList");
+    var cartItems = document.getElementById("cartItems");
     var searchInput = document.getElementById("searchInput");
-    var headerSearch = document.querySelector(".headerSearch");
     var searchToggle = document.getElementById("searchToggle");
-    var headerSearchBox = document.getElementById("headerSearchBox");
-    var genreFilter = document.getElementById("genreFilter");
-    var priceFilter = document.getElementById("priceFilter");
-    var sortFilter = document.getElementById("sortFilter");
-    var favouriteFilter = document.getElementById("favouriteFilter");
-    var message = document.getElementById("shopMessage");
-    var favouritesOnly = false;
+    var searchBox = document.getElementById("headerSearchBox");
+    var headerSearch = document.querySelector(".headerSearch");
+    var message = document.getElementById("shopMessage") || document.getElementById("cartMessage");
+    var useLinks = window.location.protocol === "file:";
+    var storageKey = "fourBooksShop:" + fourBooksRoot;
+    var updated = 0;
+    var favourites = readList("fourBooksFavourites");
+    var cart = cleanCart(readList("fourBooksCart"));
+    var promoApplied = readList("fourBooksPromo").includes("BOOK10");
+    var orderTotal = 0;
 
-    // Loads saved favourites and cart items
-    var favourites = readSavedList("fourBooksFavourites").filter(function (id) {
-        return typeof id === "string";
+    loadShop();
+
+    // Highlights the current page in the navigations
+    var currentPage = window.location.pathname.replace(/\/index\.html$/, "/");
+
+    document.querySelectorAll(".mainNav a[href]").forEach(function (link) {
+        var url = new URL(link.getAttribute("href"), window.location.href);
+        var linkPage = url.pathname.replace(/\/index\.html$/, "/");
+
+        if (url.origin === window.location.origin && linkPage === currentPage) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
     });
 
-    var cart = readSavedList("fourBooksCart").filter(function (item) {
-        return item &&
-            typeof item.id === "string" &&
-            typeof item.title === "string" &&
-            Number.isFinite(item.price) && item.price >= 0 &&
-            Number.isInteger(item.quantity) && item.quantity > 0;
-    });
-
-    // Reads a saved list from the browser
-    function readSavedList(name) {
+    // Reads a list saved in the browser
+    function readList(name) {
         try {
             var list = JSON.parse(localStorage.getItem(name) || "[]");
             return Array.isArray(list) ? list : [];
@@ -43,268 +48,645 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Saves a list for the next visit
-    function saveList(name, list) {
+    // Loads books with a price and a valid quantity
+    function cleanCart(list) {
+        return list.filter(function (book) {
+            return book && typeof book.title === "string" &&
+                Number.isFinite(book.price) && book.price >= 0 &&
+                Number.isInteger(book.quantity) && book.quantity > 0;
+        });
+    }
+
+    // Loads the newest saved cart or the cart carried by a page link
+    function loadShop() {
+        var saved = {};
+
         try {
-            localStorage.setItem(name, JSON.stringify(list));
-            return true;
+            saved = JSON.parse(localStorage.getItem(storageKey)) || {};
         } catch (error) {
-            return false;
+            useLinks = true;
+        }
+
+        if (saved.site !== fourBooksRoot) {
+            saved = {};
+        }
+
+        try {
+            var parameters = new URLSearchParams(window.location.search);
+            var incoming = JSON.parse(parameters.get("fourBooks") || "null");
+
+            if (incoming && incoming.site === fourBooksRoot &&
+                Number(incoming.updated) >= Number(saved.updated || 0)) {
+                saved = incoming;
+            }
+        } catch (error) {
+            // Keeps the saved cart if the address contains invalid data
+        }
+
+        if (Array.isArray(saved.cart)) {
+            cart = cleanCart(saved.cart);
+        }
+
+        if (Array.isArray(saved.favourites)) {
+            favourites = saved.favourites.filter(function (id) {
+                return typeof id === "string";
+            });
+        }
+
+        if (typeof saved.promo === "boolean") {
+            promoApplied = saved.promo;
+        }
+
+        updated = Number(saved.updated) || 0;
+    }
+
+    // Saves the selections and updates links for downloaded pages
+    function saveShop(changed) {
+        if (changed !== false) {
+            updated = Math.max(Date.now(), updated + 1);
+        }
+
+        var shop = {
+            site: fourBooksRoot,
+            updated: updated,
+            cart: cart,
+            favourites: favourites,
+            promo: promoApplied
+        };
+
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(shop));
+            localStorage.setItem("fourBooksCart", JSON.stringify(cart));
+            localStorage.setItem("fourBooksFavourites", JSON.stringify(favourites));
+            localStorage.setItem("fourBooksPromo", JSON.stringify(promoApplied ? ["BOOK10"] : []));
+        } catch (error) {
+            useLinks = true;
+        }
+
+        updatePageLinks(shop);
+        return shop;
+    }
+
+    // Carries the cart through internal links without naming individual pages
+    function updatePageLinks(shop) {
+        if (!useLinks) {
+            return;
+        }
+
+        var data = JSON.stringify(shop);
+        var current = new URL(window.location.href);
+        current.searchParams.set("fourBooks", data);
+
+        try {
+            window.history.replaceState(null, "", current.href);
+        } catch (error) {
+            // The navigation links below still carry the cart
+        }
+
+        document.querySelectorAll("a[href]").forEach(function (link) {
+            var address = link.getAttribute("href");
+
+            if (!address || address.charAt(0) === "#" || link.hasAttribute("download")) {
+                return;
+            }
+
+            var url = new URL(address, window.location.href);
+            var page = url.pathname.toLowerCase();
+
+            if (url.href.startsWith(fourBooksRoot) &&
+                (page.endsWith(".html") || page.endsWith(".htm") || page.endsWith("/"))) {
+                url.searchParams.set("fourBooks", data);
+                link.href = url.href;
+            }
+        });
+    }
+
+    // Changes cents into a euro price
+    function money(cents) {
+        return "€" + (cents / 100).toFixed(2);
+    }
+
+    // Updates the number beside Cart in the menu
+    function countCart() {
+        var count = 0;
+
+        cart.forEach(function (book) {
+            count += book.quantity;
+        });
+
+        var counter = document.getElementById("cartCount");
+
+        if (counter) {
+            counter.textContent = count;
+        }
+
+        return count;
+    }
+
+    // Fintan MacKay - Header search for the full Books catalogue
+
+    // Opens or closes the search box
+    function showSearch(open) {
+        searchBox.hidden = !open;
+        searchToggle.setAttribute("aria-expanded", String(open));
+        searchToggle.setAttribute("aria-label", open ? "Close book search" : "Open book search");
+
+        if (open) {
+            searchInput.focus();
         }
     }
 
-    // Shows feedback after saving a favourite or adding to the cart
-    function showMessage(text, saved) {
-        message.textContent = text;
+    // Opens the Books page with the search and saved cart
+    function searchBooks(event) {
+        event.preventDefault();
 
-        if (!saved) {
-            message.textContent +=
-                " This works for this visit, but your browser could not save it for next time.";
+        var shop = saveShop(false);
+        var url = new URL("books/books.html", fourBooksRoot);
+        var text = searchInput.value.trim();
+
+        if (text) {
+            url.searchParams.set("search", text);
         }
+
+        if (useLinks) {
+            url.searchParams.set("fourBooks", JSON.stringify(shop));
+        }
+
+        window.location.href = url.href;
     }
 
-    // Filters books by search, genre, price and favourites
-    function filterBooks() {
-        var searchText = searchInput.value.toLowerCase().trim();
-        var genre = genreFilter.value;
-        var priceRange = priceFilter.value;
-        var visibleBooks = 0;
+    if (searchToggle && searchBox && headerSearch && searchInput) {
 
-        bookCards.forEach(function (card) {
-            var title = card.getAttribute("data-title");
-            var author = card.getAttribute("data-author");
-            var bookGenre = card.getAttribute("data-genre");
-            var price = Number(card.getAttribute("data-price"));
-            var id = card.getAttribute("data-id");
+        // Uses the same book search on every page
+        searchBox.setAttribute("aria-label", "Book search");
 
-            var bookText = (title + " " + author + " " + bookGenre).toLowerCase();
+        var searchLabel = searchBox.querySelector('label[for="searchInput"]');
 
-            var matchesSearch = bookText.includes(searchText);
-            var matchesGenre = genre === "all" || genre === bookGenre;
-            var matchesFavourite = !favouritesOnly || favourites.includes(id);
+        if (searchLabel) {
+            searchLabel.textContent = "Search books";
+        }
 
-            var matchesPrice = priceRange === "all" ||
-                (priceRange === "under12" && price < 12) ||
-                (priceRange === "12to15" && price >= 12 && price <= 15) ||
-                (priceRange === "over15" && price > 15);
+        searchInput.name = "search";
+        searchInput.setAttribute("enterkeyhint", "search");
 
-            card.hidden = !(matchesSearch && matchesGenre && matchesPrice && matchesFavourite);
+        // Adds a search form to the existing header
+        var searchForm = searchInput.form;
 
-            if (!card.hidden) {
-                visibleBooks++;
+        if (!searchForm) {
+            searchForm = document.createElement("form");
+
+            while (searchBox.firstChild) {
+                searchForm.appendChild(searchBox.firstChild);
+            }
+
+            searchBox.appendChild(searchForm);
+        }
+
+        searchForm.action = new URL("books/books.html", fourBooksRoot).href;
+        searchForm.method = "get";
+        searchForm.addEventListener("submit", searchBooks);
+
+        // Adds a button so the search also works by clicking
+        if (!searchForm.querySelector('[type="submit"]')) {
+            var searchButton = document.createElement("button");
+
+            searchButton.type = "submit";
+            searchButton.className = "btn btn-outline-success mt-2";
+            searchButton.textContent = "Search";
+
+            searchForm.appendChild(searchButton);
+        }
+
+        searchToggle.addEventListener("click", function () {
+            var open = searchBox.hidden;
+
+            showSearch(open);
+
+            if (!open) {
+                searchToggle.focus();
             }
         });
 
-        document.getElementById("bookCount").textContent =
-            "Showing " + visibleBooks + " of " + bookCards.length + " books";
-
-        document.getElementById("noBooks").hidden = visibleBooks > 0;
-    }
-
-    // Sorts the books by title or price
-    function sortBooks() {
-        var sortedCards = Array.from(bookCards);
-
-        sortedCards.sort(function (first, second) {
-            var firstTitle = first.getAttribute("data-title");
-            var secondTitle = second.getAttribute("data-title");
-
-            if (sortFilter.value === "priceLow") {
-                return Number(first.getAttribute("data-price")) -
-                    Number(second.getAttribute("data-price"));
+        document.addEventListener("click", function (event) {
+            if (!headerSearch.contains(event.target)) {
+                showSearch(false);
             }
-
-            if (sortFilter.value === "priceHigh") {
-                return Number(second.getAttribute("data-price")) -
-                    Number(first.getAttribute("data-price"));
-            }
-
-            if (sortFilter.value === "titleZA") {
-                return secondTitle.localeCompare(firstTitle, "en");
-            }
-
-            return firstTitle.localeCompare(secondTitle, "en");
         });
 
-        sortedCards.forEach(function (card) {
-            bookList.appendChild(card);
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && !searchBox.hidden) {
+                event.preventDefault();
+                showSearch(false);
+                searchToggle.focus();
+            }
         });
-    }
 
-    // Updates the favourite buttons
-    function updateFavouriteButtons() {
-        bookCards.forEach(function (card) {
-            var button = card.querySelector(".favouriteButton");
-            var saved = favourites.includes(card.getAttribute("data-id"));
-            var title = card.getAttribute("data-title");
-
-            button.textContent = saved ? "Saved favourite" : "Save favourite";
-            button.setAttribute("aria-pressed", String(saved));
-
-            button.setAttribute(
-                "aria-label",
-                (saved ? "Remove favourite: " : "Save favourite: ") + title
-            );
+        headerSearch.addEventListener("focusout", function (event) {
+            if (!headerSearch.contains(event.relatedTarget)) {
+                showSearch(false);
+            }
         });
     }
 
-    // Counts all copies in the cart
-    function updateCartCount() {
-        var total = 0;
+    // Fintan MacKay - Books page, filters and favourites
+    function setupBooks() {
+        var genre = document.getElementById("genreFilter");
+        var price = document.getElementById("priceFilter");
+        var sort = document.getElementById("sortFilter");
+        var favouriteButton = document.getElementById("favouriteFilter");
+        var favouritesOnly = false;
+        var search = new URLSearchParams(window.location.search).get("search");
 
-        cart.forEach(function (item) {
-            total += item.quantity;
-        });
+        if (search) {
+            searchInput.value = search;
+            showSearch(true);
+        }
 
-        document.getElementById("cartCount").textContent = total;
-    }
+        // Shows books matching the search and selected filters
+        function filterBooks() {
+            var text = searchInput.value.toLowerCase().trim();
+            var count = 0;
 
-    // Adds actions to each book card
-    bookCards.forEach(function (card) {
-        var title = card.getAttribute("data-title");
-        var cartButton = card.querySelector(".cartButton");
+            bookCards.forEach(function (card) {
+                var details = (card.dataset.title + " " + card.dataset.author + " " + card.dataset.genre).toLowerCase();
+                var bookPrice = Number(card.dataset.price);
+                var matchSearch = details.includes(text);
+                var matchGenre = genre.value === "all" || genre.value === card.dataset.genre;
+                var matchFavourite = !favouritesOnly || favourites.includes(card.dataset.id);
 
-        cartButton.setAttribute("aria-label", "Add " + title + " to cart");
+                var matchPrice = price.value === "all" ||
+                    (price.value === "under12" && bookPrice < 12) ||
+                    (price.value === "12to15" && bookPrice >= 12 && bookPrice <= 15) ||
+                    (price.value === "over15" && bookPrice > 15);
 
-        card.querySelector(".favouriteButton").addEventListener("click", function () {
-            var id = card.getAttribute("data-id");
+                card.hidden = !(matchSearch && matchGenre && matchFavourite && matchPrice);
 
-            if (favourites.includes(id)) {
-                favourites = favourites.filter(function (savedId) {
-                    return savedId !== id;
-                });
-            } else {
-                favourites.push(id);
-            }
-
-            var saved = saveList("fourBooksFavourites", favourites);
-
-            updateFavouriteButtons();
-            filterBooks();
-            showMessage("Your favourites have been updated.", saved);
-
-            if (card.hidden) {
-                favouriteFilter.focus();
-            }
-        });
-
-        cartButton.addEventListener("click", function () {
-            var id = card.getAttribute("data-id");
-            var price = Number(card.getAttribute("data-price"));
-            var image = card.querySelector(".bookImage").getAttribute("src");
-
-            var existingBook = cart.find(function (item) {
-                return item.id === id;
+                if (!card.hidden) {
+                    count++;
+                }
             });
 
-            if (existingBook) {
-                existingBook.quantity++;
-                existingBook.title = title;
-                existingBook.price = price;
-                existingBook.image = image;
-            } else {
-                cart.push({
-                    id: id,
-                    title: title,
-                    price: price,
-                    image: image,
-                    quantity: 1
-                });
+            document.getElementById("bookCount").textContent =
+                "Showing " + count + " of " + bookCards.length + " books";
+
+            document.getElementById("noBooks").hidden = count > 0;
+        }
+
+        // Puts the books in title or price order
+        function sortBooks() {
+            var cards = Array.from(bookCards);
+
+            cards.sort(function (first, second) {
+                if (sort.value === "priceLow") {
+                    return Number(first.dataset.price) - Number(second.dataset.price);
+                }
+
+                if (sort.value === "priceHigh") {
+                    return Number(second.dataset.price) - Number(first.dataset.price);
+                }
+
+                if (sort.value === "titleZA") {
+                    return second.dataset.title.localeCompare(first.dataset.title, "en");
+                }
+
+                return first.dataset.title.localeCompare(second.dataset.title, "en");
+            });
+
+            cards.forEach(function (card) {
+                document.getElementById("bookList").appendChild(card);
+            });
+        }
+
+        // Shows which books are saved as favourites
+        function showFavourites() {
+            bookCards.forEach(function (card) {
+                var button = card.querySelector(".favouriteButton");
+                var saved = favourites.includes(card.dataset.id);
+
+                button.textContent = saved ? "Saved favourite" : "Save favourite";
+                button.setAttribute("aria-pressed", String(saved));
+
+                button.setAttribute(
+                    "aria-label",
+                    (saved ? "Remove favourite: " : "Save favourite: ") + card.dataset.title
+                );
+            });
+        }
+
+        bookCards.forEach(function (card) {
+
+            // Adds author names to books saved by the earlier code
+            var savedBook = cart.find(function (book) {
+                return book.id === card.dataset.id;
+            });
+
+            if (savedBook) {
+                savedBook.author = card.dataset.author;
+                savedBook.genre = card.dataset.genre;
             }
 
-            var saved = saveList("fourBooksCart", cart);
+            // Saves or removes a favourite
+            card.querySelector(".favouriteButton").addEventListener("click", function () {
+                var id = card.dataset.id;
 
-            updateCartCount();
-            showMessage(title + " added to your cart.", saved);
+                if (favourites.includes(id)) {
+                    favourites.splice(favourites.indexOf(id), 1);
+                } else {
+                    favourites.push(id);
+                }
+
+                message.textContent = "Your favourites have been updated.";
+
+                saveShop();
+                showFavourites();
+                filterBooks();
+
+                if (card.hidden) {
+                    favouriteButton.focus();
+                }
+            });
+
+            // Adds a book to the cart
+            var addButton = card.querySelector(".cartButton");
+
+            addButton.setAttribute("aria-label", "Add " + card.dataset.title + " to cart");
+
+            addButton.addEventListener("click", function () {
+                var book = cart.find(function (item) {
+                    return item.id === card.dataset.id;
+                });
+
+                if (book) {
+                    book.quantity++;
+                    book.title = card.dataset.title;
+                    book.author = card.dataset.author;
+                    book.genre = card.dataset.genre;
+                    book.price = Number(card.dataset.price);
+                    book.image = card.querySelector("img").src;
+                } else {
+                    cart.push({
+                        id: card.dataset.id,
+                        title: card.dataset.title,
+                        author: card.dataset.author,
+                        genre: card.dataset.genre,
+                        price: Number(card.dataset.price),
+                        image: card.querySelector("img").src,
+                        quantity: 1
+                    });
+                }
+
+                message.textContent = card.dataset.title + " added to your cart.";
+
+                saveShop();
+                countCart();
+            });
         });
-    });
 
-    // Closes the search box
-    function closeSearch() {
-        headerSearchBox.hidden = true;
-        searchToggle.setAttribute("aria-expanded", "false");
-        searchToggle.setAttribute("aria-label", "Open book search");
-    }
+        searchInput.addEventListener("input", filterBooks);
+        genre.addEventListener("change", filterBooks);
+        price.addEventListener("change", filterBooks);
+        sort.addEventListener("change", sortBooks);
 
-    // Opens or closes the search from the top-right icon
-    searchToggle.addEventListener("click", function () {
-        var opening = headerSearchBox.hidden;
+        favouriteButton.addEventListener("click", function () {
+            favouritesOnly = !favouritesOnly;
+            favouriteButton.textContent = favouritesOnly ? "Show all books" : "Show favourites";
+            favouriteButton.setAttribute("aria-pressed", String(favouritesOnly));
+            filterBooks();
+        });
 
-        headerSearchBox.hidden = !opening;
-        searchToggle.setAttribute("aria-expanded", String(opening));
+        // Clears the search and filters
+        document.getElementById("resetFilters").addEventListener("click", function () {
+            searchInput.value = "";
+            genre.value = "all";
+            price.value = "all";
+            sort.value = "titleAZ";
+            favouritesOnly = false;
 
-        searchToggle.setAttribute(
-            "aria-label",
-            opening ? "Close book search" : "Open book search"
-        );
+            favouriteButton.textContent = "Show favourites";
+            favouriteButton.setAttribute("aria-pressed", "false");
+            message.textContent = "";
 
-        if (opening) {
-            searchInput.focus();
-        } else {
-            searchToggle.focus();
-        }
-    });
+            sortBooks();
+            filterBooks();
+        });
 
-    // Closes the search when clicking outside it
-    document.addEventListener("click", function (event) {
-        if (!headerSearch.contains(event.target)) {
-            closeSearch();
-        }
-    });
-
-    // Closes the search when pressing Escape
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && !headerSearchBox.hidden) {
-            event.preventDefault();
-            closeSearch();
-            searchToggle.focus();
-        }
-    });
-
-    // Closes the search when tabbing away from it
-    headerSearch.addEventListener("focusout", function (event) {
-        if (!headerSearch.contains(event.relatedTarget)) {
-            closeSearch();
-        }
-    });
-
-    // Checks when the search or filters change
-    searchInput.addEventListener("input", filterBooks);
-    genreFilter.addEventListener("change", filterBooks);
-    priceFilter.addEventListener("change", filterBooks);
-    sortFilter.addEventListener("change", sortBooks);
-
-    favouriteFilter.addEventListener("click", function () {
-        favouritesOnly = !favouritesOnly;
-
-        favouriteFilter.setAttribute("aria-pressed", String(favouritesOnly));
-
-        favouriteFilter.textContent =
-            favouritesOnly ? "Show all books" : "Show favourites";
-
-        filterBooks();
-    });
-
-    // Resets the controls without deleting saved favourites or the cart
-    document.getElementById("resetFilters").addEventListener("click", function () {
-        searchInput.value = "";
-        genreFilter.value = "all";
-        priceFilter.value = "all";
-        sortFilter.value = "titleAZ";
-
-        favouritesOnly = false;
-        favouriteFilter.textContent = "Show favourites";
-        favouriteFilter.setAttribute("aria-pressed", "false");
-
-        message.textContent = "";
-
+        showFavourites();
         sortBooks();
         filterBooks();
+    }
+
+    // Fintan MacKay - Cart, quantities and prices
+
+    // Displays the books saved in the cart
+    function showCart() {
+        cartItems.textContent = "";
+        document.getElementById("emptyCart").hidden = cart.length > 0;
+
+        cart.forEach(function (book, index) {
+
+            // Copies one book row from the HTML template
+            var copy = document.getElementById("cartItemTemplate").content.cloneNode(true);
+
+            var cover = copy.querySelector(".cartCover");
+            var image = book.image || "images/Logo_4Books.svg";
+
+            if (image.startsWith("../")) {
+                image = image.slice(3);
+            }
+
+            cover.src = new URL(image, fourBooksRoot).href;
+            cover.alt = book.title + " book cover";
+
+            copy.querySelector(".cartTitle").textContent = book.title;
+            copy.querySelector(".cartAuthor").textContent = book.author || "Author name";
+            copy.querySelector(".cartFormat").textContent = book.format || "Paperback";
+
+            copy.querySelector(".unitPrice").textContent =
+                money(Math.round(book.price * 100)) + " each";
+
+            copy.querySelector(".itemQuantity").textContent = book.quantity;
+
+            copy.querySelector(".itemTotal").textContent =
+                money(Math.round(book.price * 100) * book.quantity);
+
+            var minus = copy.querySelector(".decreaseQuantity");
+            var plus = copy.querySelector(".increaseQuantity");
+            var remove = copy.querySelector(".removeItem");
+
+            minus.disabled = book.quantity === 1;
+
+            minus.setAttribute("aria-label", "Remove one copy of " + book.title);
+            plus.setAttribute("aria-label", "Add one copy of " + book.title);
+            remove.setAttribute("aria-label", "Remove " + book.title + " from cart");
+
+            copy.querySelector(".quantityControls").setAttribute(
+                "aria-label",
+                "Quantity for " + book.title
+            );
+
+            minus.addEventListener("click", function () {
+                changeQuantity(index, -1);
+            });
+
+            plus.addEventListener("click", function () {
+                changeQuantity(index, 1);
+            });
+
+            remove.addEventListener("click", function () {
+                removeBook(index);
+            });
+
+            cartItems.appendChild(copy);
+        });
+
+        updateTotal();
+    }
+
+    // Changes the quantity without removing the book row
+    function changeQuantity(index, amount) {
+        var book = cart[index];
+
+        if (book.quantity + amount < 1) {
+            return;
+        }
+
+        book.quantity += amount;
+
+        var row = cartItems.children[index];
+
+        row.querySelector(".itemQuantity").textContent = book.quantity;
+
+        row.querySelector(".itemTotal").textContent =
+            money(Math.round(book.price * 100) * book.quantity);
+
+        row.querySelector(".decreaseQuantity").disabled = book.quantity === 1;
+
+        if (amount < 0 && book.quantity === 1) {
+            row.querySelector(".increaseQuantity").focus();
+        }
+
+        message.textContent = "Cart updated.";
+
+        saveShop();
+        updateTotal();
+    }
+
+    // Removes a book and saves the updated cart
+    function removeBook(index) {
+        cart.splice(index, 1);
+        message.textContent = "Book removed from your cart.";
+
+        saveShop();
+        showCart();
+
+        var row = cartItems.querySelector(".cartItem:not([hidden])");
+
+        if (row) {
+            row.querySelector(".removeItem").focus();
+        } else if (cart.length > 0) {
+            searchToggle.focus();
+        } else {
+            document.getElementById("browseBooks").focus();
+        }
+    }
+
+    // Calculates prices in cents, then displays them as euro
+    function updateTotal() {
+        var subtotal = 0;
+
+        cart.forEach(function (book) {
+            subtotal += Math.round(book.price * 100) * book.quantity;
+        });
+
+        var shipping = subtotal === 0 || subtotal >= 4000 ? 0 : 399;
+        var discount = promoApplied ? Math.round(subtotal * 0.10) : 0;
+
+        orderTotal = subtotal + shipping - discount;
+
+        var count = countCart();
+
+        document.getElementById("cartItemCount").textContent =
+            count + (count === 1 ? " item" : " items");
+
+        document.getElementById("subtotal").textContent = money(subtotal);
+        document.getElementById("shipping").textContent = money(shipping);
+
+        document.getElementById("discount").textContent =
+            (discount > 0 ? "−" : "") + money(discount);
+
+        document.getElementById("total").textContent = money(orderTotal);
+
+        document.getElementById("checkoutButton").disabled = cart.length === 0;
+        document.getElementById("promoCode").disabled = cart.length === 0;
+        document.getElementById("applyPromo").disabled = cart.length === 0;
+        document.getElementById("checkoutMessage").textContent = "";
+    }
+
+    if (bookCards.length > 0 && document.getElementById("genreFilter")) {
+        setupBooks();
+    }
+
+    // Fintan MacKay - Promo code and demo checkout
+    if (cartItems) {
+        var promoCode = document.getElementById("promoCode");
+        var promoMessage = document.getElementById("promoMessage");
+
+        if (promoApplied) {
+            promoCode.value = "BOOK10";
+            promoMessage.textContent = "10% discount applied";
+        }
+
+        document.getElementById("deliveryNote").textContent =
+            "Delivery €3.99 · Free from €40 before discounts.";
+
+        // BOOK10 is the only valid promo code
+        document.getElementById("promoForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (promoCode.value === "BOOK10") {
+                promoApplied = true;
+                promoMessage.textContent = "10% discount applied";
+            } else {
+                promoApplied = false;
+                promoMessage.textContent = "invalid entry";
+            }
+
+            saveShop();
+            updateTotal();
+        });
+
+        // Shows a demo message instead of taking payment
+        document.getElementById("checkoutButton").addEventListener("click", function () {
+            document.getElementById("checkoutMessage").textContent =
+                "Demo total: " + money(orderTotal) +
+                ". No order or payment has been processed.";
+        });
+
+        showCart();
+    }
+
+    countCart();
+    saveShop(false);
+
+    // Also handles links added to the page after it has loaded
+    document.addEventListener("click", function (event) {
+        if (useLinks && event.target.closest("a[href]")) {
+            saveShop(false);
+        }
+    }, true);
+
+    // Refreshes the saved cart when the browser restores this page
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+            loadShop();
+            countCart();
+
+            if (cartItems) {
+                showCart();
+            }
+
+            saveShop(false);
+        }
     });
 
-    // Sets up the page when it opens
-    updateFavouriteButtons();
-    updateCartCount();
-    sortBooks();
-    filterBooks();
 });
