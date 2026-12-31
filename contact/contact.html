@@ -1,1 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Contact us at 4Books. Get in touch with our team for any inquiries or support."/>
 
+    <title>Contact Us | 4Books</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+            rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+            crossorigin="anonymous"/>
+
+    <!-- Social and search icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"/>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+            integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+            crossorigin=""/>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Shared CSS and JavaScript -->
+    <link rel="stylesheet" href="../stylesheet/style.css">
+    <link rel="stylesheet" href="../stylesheet/contact.css"/>
+    <script src="../javascript/script.js" defer></script>
+    <script src="../javascript/contact.js" defer></script>
+</head>
+
+<body class="contactPage">
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container headerContent">
+
+            <a href="../index.html" class="logo">
+                <img src="../images/Logo_4Books.svg"
+                     alt="4Books home"
+                     class="logoImage"
+                     width="80"
+                     height="64">
+            </a>
+
+            <!-- Navigation -->
+            <nav class="mainNav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="../books/books.html">Shop</a>
+                <a href="../about/about.html">About</a>
+                <a href="../contact/contact.html" aria-current="page">Contact us</a>
+                <a href="../cart/cart.html">
+                    Cart (<span id="cartCount">0</span>)
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="mainContent" class="container contactContent py-4 py-lg-5">
+        <!-- Contact Us header -->
+        <div class="text-center mb-4">
+            <h1 class="contactTitle">Contact us</h1>
+            <p class="lead mb-0">Questions about an order or a book? Send us a message.</p>
+        </div>
+        <!-- Contact Form -->
+        <div class="row g-4 g-lg-5 align-items-start">
+            <section class="col-12 col-lg-6 formSection" aria-label="Send us a message">
+                <form id="contactForm" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+                        <div class="invalid-feedback">Please enter your name.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email <span class="required">*</span></label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject <span class="required">*</span></label>
+                        <select class="form-select" id="subject" name="subject" required>
+                            <option value="" selected disabled>Select a subject</option>
+                            <option value="Order">Order</option>
+                            <option value="Book request">Book request</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="invalid-feedback">Please choose a subject.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message <span class="required">*</span></label>
+                        <textarea class="form-control" id="message" name="message" rows="6" placeholder="Write your message..." required></textarea>
+                        <div class="invalid-feedback">Please write a message.</div>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-orange">Send message</button>
+                    </div>
+                    <p id="formFeedback" class="form-text mt-2 text-center" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <!-- Contact Information -->
+            <aside class="col-12 col-lg-6" aria-label="Contact information">
+                <section class="contactInfo p-4 mb-3">
+                    <h2 class="h5 fw-bold mb-4">Get in touch</h2>
+                    <dl class="mb-0">
+                        <dt>Address</dt>
+                        <dd>Street, City, Ireland</dd>
+                        <dt>Email</dt>
+                        <dd><a href="mailto:hello@4books.example">hello@4books.example</a></dd>
+                        <dt>Phone</dt>
+                        <dd><a href="tel:+353000000000">+353 00 000 0000</a></dd>
+                        <dt>Opening hours</dt>
+                        <dd class="mb-0">Mon–Sat · 09:00–18:00</dd>
+                    </dl>
+                </section>
+
+                <!-- Map Placeholder using Leaflet -->
+                <div class="container my-4">
+                    <div id="map" class="rounded shadow-sm"></div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Quick Answers Section -->
+        <section class="quickAnswers mt-3" aria-labelledby="quickAnswersTitle">
+            <h2 id="quickAnswersTitle" class="h4 text-center fw-bold mb-4">Quick answers</h2>
+            <div class="row g-3 justify-content-center">
+                <div class="col-12 col-md-3 bg-orange">
+                    <article class="answerCard h-100 p-3">
+                        <h3 class="h6 fw-bold">Shipping &amp; delivery</h3>
+                        <p class="small mb-2">Find out about delivery options and times.</p>
+                        <a href="../books/books.html">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    </article>
+                </div>
+                <div class="col-12 col-md-3 bg-orange">
+                    <article class="answerCard h-100 p-3">
+                        <h3 class="h6 fw-bold">Returns &amp; refunds</h3>
+                        <p class="small mb-2">Learn how to return an item or request a refund.</p>
+                        <a href="mailto:hello@4books.example?subject=Returns%20and%20refunds">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    </article>
+                </div>
+                <div class="col-12 col-md-3 bg-orange">
+                    <article class="answerCard h-100 p-3">
+                        <h3 class="h6 fw-bold">Order status</h3>
+                        <p class="small mb-2">Need an update on an order? Get in touch.</p>
+                        <a href="mailto:hello@4books.example?subject=Order%20status">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container footerContent">
+
+            <div class="footerCentre">
+
+                <nav class="socialLinks" aria-label="Social media">
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook, opens in a new tab">
+                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, opens in a new tab">
+                        <i class="bi bi-instagram" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp, opens in a new tab">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X, opens in a new tab">
+                        <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab">
+                        <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    </a>
+                </nav>
+
+                <p class="copyright">&copy; Copyright
+                     <span id="current-year">
+                        <!-- the year will update automatically with the current year -->
+                        <script>
+                            document.getElementById("current-year").textContent = new Date().getFullYear()
+                        </script>
+                    </span>
+                    4Books. All rights reserved.
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
