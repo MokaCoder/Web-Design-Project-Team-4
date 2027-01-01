@@ -6,7 +6,7 @@ A group web design project for an online bookshop, built with HTML, CSS, JavaScr
 * Cart is working.
 * Home is still in progress.
 * About is still in progress.
-* Contact is still in progress.
+* Contact is working.
 
 ## Features
 
@@ -27,3 +27,7 @@ Checkout is a demo only.
 ## Logo
 
 Created with [Canva](canva.com) and adjusted with Illustrator.
+
+## API
+
+[Leaflet JS](https://leafletjs.com/) used to add a map on the Contact Page
