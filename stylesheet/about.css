@@ -4,6 +4,7 @@
     color: #005246;
 }
 
+/* Hero section */
 .aboutHero{
     background: #FFE8D2;
 }
@@ -30,4 +31,33 @@
     object-fit: contain;
     background: #fff;
     padding: .5rem;
+}
+
+/* Values section */
+
+.aboutValues {
+    background: #fff;
+}
+
+.aboutValueCard {
+    border-radius: 1rem;
+    background: #FFF4EA;
+}
+
+.aboutIcon {
+    margin-bottom: 1rem;
+    color: #F16D1E;
+    font-size: 2rem;
+}
+
+.aboutValueCard p {
+    color: #88563B;
+    line-height: 1.65;
+}
+
+/* Media queries */
+@media (max-width: 575px) {
+    .aboutBookImages img {
+        height: 145px;
+    }
 }
