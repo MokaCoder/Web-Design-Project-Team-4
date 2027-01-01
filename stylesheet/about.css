@@ -1,0 +1,33 @@
+/* Carmine Pastena - Styles for About webpage, extra page no wireframe available*/
+
+.aboutPage {
+    color: #005246;
+}
+
+.aboutHero{
+    background: #FFE8D2;
+}
+
+.aboutTitle {
+    color: #005246;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800; line-height: 1.1;
+}
+
+.aboutEyebrow {
+    color: #F16D1E; font-size: .85rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; 
+}
+
+.aboutHero .lead, .aboutBody {
+    color: #88563B;
+    line-height: 1.8;
+}
+
+.aboutBookImages img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background: #fff;
+    padding: .5rem;
+}
